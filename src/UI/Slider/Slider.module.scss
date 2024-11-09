@@ -1,0 +1,136 @@
+.sliderContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+
+  .button {
+    border-radius: 50%;
+    background-color: #737ecf;
+    box-shadow: 0 2px 4px 0px rgba(0, 0, 0, 0.23);
+    border: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover {
+      background-color: #5f6bc2;
+    }
+  }
+
+  .slider {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-y: hidden;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sliderImageContainer {
+      list-style: none;
+      flex: 1 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+
+      .sliderImage {
+        object-fit: contain;
+        width: 100%;
+      }
+    }
+  }
+}
+
+.imageInlarged{
+  position: fixed;
+  inset: 0;
+  animation: showImage 0.5s forwards;
+  z-index: 1000;
+  display: inline-flex;
+  background-color: rgba(0, 0, 0, 0.509);
+
+  .closeImage{
+    border-radius: 50%;
+    background-color: white;
+    padding: 0.5rem;
+    cursor: pointer;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inset-inline-start: 1rem;
+    inset-block-start: 1rem;
+    position: fixed;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+
+  .image{
+    width: 100%;
+    object-fit: contain;
+  }
+}
+
+@keyframes showImage {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .sliderContainer {
+    .button {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .slider {
+      .sliderImageContainer {
+        .sliderImage {
+          max-height: 200px;
+          height: 100%;
+        }
+      }
+    }
+  }
+
+  .imageInlarged{
+    .closeImage{
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .sliderContainer {
+    .button {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .slider {
+      .sliderImageContainer {
+        .sliderImage {
+          max-height: 250px;
+          height: 100%;
+        }
+      }
+    }
+  }
+}

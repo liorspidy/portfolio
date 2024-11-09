@@ -4,10 +4,13 @@ import dots1 from "../../assets/images/dots1.svg";
 import dots2 from "../../assets/images/dots2.svg";
 import coin from "../../assets/images/coin.gif";
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useRef, useEffect } from "react";
 import resume from "../../assets/resume.pdf";
+import Background from "../Background/Background";
+import useIntersectionObserver from "../../hooks/useIntersectionObserver";
 
 const Hero = () => {
+  const { isVisible, elementRef } = useIntersectionObserver(0.3);
   const titleRef = useRef(null);
   const timeoutRefs = useRef([]);
 
@@ -27,6 +30,7 @@ const Hero = () => {
     timeoutRefs.current.push(timeoutId);
   };
 
+  // Clear timeouts on unmount
   useEffect(() => {
     return () => {
       timeoutRefs.current.forEach((id) => clearTimeout(id));
@@ -34,11 +38,11 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className={classes.hero} id="home">
+    <section className={classes.hero} id="home" ref={elementRef}>
       <motion.div
         className={classes.content}
         initial={{ x: -50, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
+        animate={isVisible ? { x: 0, opacity: 1 } : {}}
         transition={{
           type: "spring",
           stiffness: 100,
@@ -63,14 +67,14 @@ const Hero = () => {
           A <span className={classes.strong}>front-end developer </span>
           crafting
           <span className={classes.strong}> amazing experiences</span> with
-          <span className={`${classes.strong} ${classes.angular}`}>
-            &nbsp;Angular
-          </span>
-          &nbsp;and
           <span className={`${classes.strong} ${classes.react}`}>
             &nbsp;React
           </span>
-          !
+          &nbsp;and
+          <span className={`${classes.strong} ${classes.angular}`}>
+            &nbsp;Angular
+          </span>
+          
         </p>
 
         <div className={classes.resumeWrapper}>
@@ -88,7 +92,7 @@ const Hero = () => {
       <motion.div
         className={classes.imgWrapper}
         initial={{ x: 50, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
+        animate={isVisible ? { x: 0, opacity: 1 } : {}}
         transition={{
           type: "spring",
           stiffness: 100,
@@ -97,10 +101,26 @@ const Hero = () => {
           delay: 0.3,
         }}
       >
-        <img className={classes.img} src={me} alt="an image of me" loading="lazy"/>
-        <img className={classes.dots1} src={dots1} alt="dots1" loading="lazy"/>
-        <img className={classes.dots2} src={dots2} alt="dots2" loading="lazy"/>
+        <img
+          className={classes.img}
+          src={me}
+          alt="an image of me"
+          loading="lazy"
+        />
+        <img
+          className={classes.dots1}
+          src={dots1}
+          alt="dots1"
+          loading="lazy"
+        />
+        <img
+          className={classes.dots2}
+          src={dots2}
+          alt="dots2"
+          loading="lazy"
+        />
       </motion.div>
+      <Background />
     </section>
   );
 };

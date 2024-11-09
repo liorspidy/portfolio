@@ -1,4 +1,240 @@
 .about {
-    background-color: white;
-    color: #292929;
+  color: #292929;
+  background: rgb(172, 175, 186);
+  background: radial-gradient(
+    circle,
+    rgb(255, 255, 255) 0%,
+    rgb(255, 255, 255) 70%,
+    rgb(194, 196, 205) 100%
+  );
+
+  scroll-snap-stop: always;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+
+  .title {
+    padding-block-start: calc(80px + 2rem);
+    padding-inline-start: 2rem;
+    font-size: 2.5rem;
+    margin: 0;
+
+    &::after {
+      content: "";
+      width: 7rem;
+      height: 0.5rem;
+      display: block;
+      background-color: #3e3e3e;
+    }
+  }
+
+  .main {
+    flex: 1 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    height: 100%;
+    align-items: start;
+    justify-items: center;
+    position: relative;
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding-inline-start: 2rem;
+
+      .text {
+        &:first-child {
+          margin-block-start: 0;
+        }
+
+        &:last-child {
+          margin-block-end: 0;
+        }
+
+        text-align: start;
+        font-size: 1.25em;
+        padding-inline-end: 6rem;
+
+        .highlight {
+          font-weight: 700;
+        }
+      }
+    }
+
+    .images {
+      position: relative;
+
+      .imageContainer {
+        &.me {
+          max-width: min(36dvw, 600px);
+          border-radius: 1rem;
+          position: relative;
+          animation: showImage 1.5s ease 0s 1 normal forwards,
+            oscillateY 3s ease-in-out 1.5s infinite;
+          z-index: 50;
+
+          .image {
+            border-radius: 20px;
+          }
+
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: -5rem;
+            width: 100%;
+            border-radius: 50%;
+            height: 10%;
+            background-color: rgba(0, 0, 0, 0.322);
+            filter: blur(0.85rem);
+            left: 0;
+          }
+        }
+
+        &.controller {
+          position: absolute;
+          top: 55%;
+          left: 40%;
+          transform: translate(-50%, -50%);
+          max-width: 12dvw;
+          max-width: min(12dvw, 200px);
+          animation: showRemote 2.2s cubic-bezier(0.02, 0.51, 0.25, 1) forwards;
+          z-index: 100;
+        }
+
+        &.spiderman {
+          position: absolute;
+          top: 50%;
+          left: 35%;
+          transform: translate(-50%, -50%);
+          max-width: min(10dvw, 160px);
+          animation: showComics 2.2s cubic-bezier(0.02, 0.51, 0.25, 1) forwards;
+          z-index: 100;
+        }
+
+        .image {
+          width: 100%;
+          height: auto;
+          border-radius: 4px;
+        }
+      }
+    }
+  }
+}
+
+@keyframes showImage {
+  0% {
+    // opacity: 0;
+    transform: perspective(900px) rotateY(0deg) rotateX(0deg) translateX(-30%);
+  }
+  100% {
+    // opacity: 1;
+    transform: perspective(900px) rotateY(15deg) rotateX(10deg) translateX(0);
+  }
+}
+
+@keyframes showRemote {
+  0% {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0) translateX(0) translateY(0)
+      perspective(900px) rotateY(0deg) rotateX(0deg);
+  }
+  50% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0) translateX(0) translateY(0)
+      perspective(100px) rotateY(0deg) rotateX(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(22deg) scale(1) translateX(50%) translateY(-205%)
+      perspective(100px) rotateY(-15deg) rotateX(10deg);
+  }
+}
+
+@keyframes showComics {
+  0% {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0) translateX(0) translateY(0)
+      perspective(900px) rotateY(0deg) rotateX(0deg);
+    filter: drop-shadow(-2px 2px rgba(0, 0, 0));
+  }
+  50% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0) translateX(0) translateY(0)
+      perspective(200px) rotateY(0deg) rotateX(0deg);
+    filter: drop-shadow(-2px 2px rgba(0, 0, 0));
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-22deg) scale(1) translateX(-135%) translateY(-5%)
+      perspective(200px) rotateY(20deg) rotateX(0deg);
+    filter: drop-shadow(-2px 2px rgba(0, 0, 0));
+  }
+}
+
+@keyframes oscillateY {
+  0% {
+    transform: perspective(900px) rotateY(15deg) rotateX(10deg) translateX(0);
+  }
+  50% {
+    transform: perspective(900px) rotateY(17.5deg) rotateX(12.5deg)
+      translateX(0);
+  }
+  100% {
+    transform: perspective(900px) rotateY(15deg) rotateX(10deg) translateX(0);
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px){
+  .about {
+    gap: 2rem;
+    .title {
+      font-size: 2rem;
+
+      &::after {
+        width: 5.5rem;
+        height: 0.35rem;
+      }
+    }
+
+    .main {
+      padding-block-end: 2rem;
+      .content {
+        gap: 0;
+        .text {
+          padding-inline-end: 2rem;
+          font-size: 0.9rem;
+
+          &:last-child {
+            margin-block-start: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .about {
+    .title {
+      font-size: 2rem;
+
+      &::after {
+        width: 5.5rem;
+        height: 0.35rem;
+      }
+    }
+
+    .main {
+      .content {
+        gap: 0;
+        .text {
+          padding-inline-end: 2rem;
+          font-size: 1.15rem;
+        }
+      }
+    }
+  }
 }

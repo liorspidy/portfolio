@@ -16,12 +16,14 @@
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         transition: background-color 0.3s ease;
 
-        .nav {        
-            .list{
-                .item {    
-                    &:hover {
-                        .link {
-                            color: #8489e7;
+        .rightSide{
+            .nav {        
+                .list{
+                    .item {    
+                        &:hover {
+                            .link {
+                                color: #8489e7;
+                            }
                         }
                     }
                 }
@@ -30,7 +32,7 @@
     }
 
     .logoWrapper {
-        width: 100px;
+        width: 80px;
         appearance: none;
         border: none;
         background-color: transparent;
@@ -105,5 +107,12 @@
                 }
             }
         }
+    }
+}
+
+@media screen and (max-width: 480px ) {
+    .header {
+        background-color: black;
+        height: 100%;
     }
 }

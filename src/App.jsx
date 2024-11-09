@@ -1,20 +1,20 @@
 import Header from "./components/Header/Header";
-import Background from "./components/Background/Background";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
 import Skills from "./components/Skills/Skills";
+import Projects from "./components/Projects/Projects";
 
 function App() {
 
   return (
     <>
-      <Background />
-      <Header/>
+      <Header />
       <Hero />
       <About />
       <Skills />
+      <Projects />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

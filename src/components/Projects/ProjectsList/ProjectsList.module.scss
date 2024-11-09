@@ -1,0 +1,116 @@
+.project {
+  list-style: none;
+  max-width: 700px;
+  width: 100%;
+
+  .card {
+    max-width: 700px;
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    border-radius: 8px;
+    color: white;
+    border: none;
+    position: relative;
+    padding: 0;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+    transition: box-shadow 0.2s, transform 0.3s ease;
+
+    &:not(.picked):hover {
+      box-shadow: 0 4px 10px 2px #3030309b;
+      transform: translateY(-4px);
+    }
+
+    &.picked {
+      box-shadow: 0 0 0px 3px #292929;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    &::after {
+      content: "";
+      inset: 0;
+      opacity: 1;
+      position: absolute;
+      background-color: rgba(98, 98, 98, 0.741);
+      transition: opacity 0.3s;
+      z-index: 0;
+    }
+
+    .projectContent {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+
+      .projectName {
+        font-size: clamp(1rem, 2dvw, 1.75rem);
+        margin-bottom: 0;
+        position: relative;
+        margin: 0;
+      }
+
+      .shortDesc {
+        margin: 0;
+        padding-inline: 1rem;
+        font-size: clamp(0.75rem, 1dvw, 1.25rem);
+      }
+
+      .techStack {
+        position: relative;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+
+        .techIcon {
+          filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.23));
+          height: clamp(1.5rem, 2.5vw, 2.5rem);
+          width: auto;
+          .icon {
+            height: 100%;
+            width: auto;
+          }
+        }
+      }
+    }
+
+    .projectImage {
+      border-radius: 8px;
+      position: absolute;
+      inset: 0;
+      .image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        &.wordsPlay {
+          object-position: 0 40%;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .project {
+    max-width: 700px;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .project {
+    .card {
+      .projectContent {
+        .techStack {
+          .techIcon {
+            height: clamp(1rem, 2.5vw, 1.25rem);
+          }
+        }
+      }
+    }
+  }
+}

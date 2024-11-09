@@ -1,59 +1,40 @@
-import { useEffect ,useState } from "react";
+import useIntersectionObserver from "../../hooks/useIntersectionObserver";
+import classes from "./Projects.module.scss";
+import { useState } from "react";
+import { projectsData } from "../../projects";
+import PickedProject from "./PickedProject/PickedProject";
+import ProjectsList from "./ProjectsList/ProjectsList";
 
-const USERS_URL = 'https://example.com/api/users';
+const Projects = () => {
+  const { isVisible, elementRef } = useIntersectionObserver(0.3);
+  const [currentProject, setCurrentProject] = useState(null);
 
-export default function Table () {
-  const [data,setData] = useState(null)
-
-  const fetchData = () => {
-    fetch(USERS_URL).then((data)=>{
-      setData(data)
-    })
-  }
-  
-  useEffect(() => {
-    fetchData();
-  }, [])
-
-  const elements = data.results.map((value) => {
-   return <tr key={value.id} >
-        <td>{value.id}</td>
-        <td>{value.firstName}</td>
-        <td>{value.lastName}</td>
-    </tr>
-  });
+  const projects = projectsData;
 
   return (
-    <div>
-      <table className="table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>First Name</th>
-            <th>Last Name</th>
-          </tr>
-        </thead>
-        <tbody>
-          {elements}
-        </tbody>
-      </table>
-      <section className="pagination">
-        <button className="first-page-btn">first</button>
-        <button className="previous-page-btn">previous</button>
-        <button className="next-page-btn">next</button>
-        <button className="last-page-btn">last</button>
-      </section>
-    </div>
+    <section className={classes.projects} ref={elementRef} id="projects">
+      <h2 className={classes.title}>Cool Projects</h2>
+      <div className={classes.main}>
+        <ul className={classes.list}>
+          <ProjectsList
+            projects={projects}
+            isVisible={isVisible}
+            currentProject={currentProject}
+            setCurrentProject={setCurrentProject}
+          />
+        </ul>
+        <div className={classes.content}>
+          {!currentProject && (
+            <p className={classes.text}>
+              Here are some of the projects I have worked on. <br />
+              Press one for more details.
+            </p>
+          )}
+          {currentProject && <PickedProject project={currentProject} />}
+        </div>
+      </div>
+    </section>
   );
 };
 
-
-
-// import classes from './Projects.module.scss';
-// const Projects = () => {
-//   return (
-//     <div className={classes.projects}>Projects</div>
-//   )
-// }
-
-// export default Projects
+export default Projects;

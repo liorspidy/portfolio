@@ -120,7 +120,7 @@
     }
   }
 
-  .resumeWrapper{
+  .resumeWrapper {
     padding: 12px 24px;
     background-color: #292929;
     border-radius: 1rem;
@@ -142,7 +142,7 @@
     .resume {
       color: white;
       font-size: 1.25rem;
-      font-family: 'Poppins', sans-serif;
+      font-family: "Poppins", sans-serif;
     }
   }
 }
@@ -190,6 +190,25 @@
       width: 100%;
       max-width: 50dvw;
       margin: 0 auto;
+    }
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1280px) {
+  .hero {
+    .content {
+      .title {
+        font-size: clamp(1.5rem, 5dvw, 4rem);
+      }
+
+      .par {
+        font-size: clamp(1rem, 5dvw, 1.5rem);
+      }
+    }
+
+    .imgWrapper {
+      width: 20rem;
+      min-width: 200px;
     }
   }
 }
