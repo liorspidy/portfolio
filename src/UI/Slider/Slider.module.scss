@@ -47,6 +47,7 @@
       .sliderImage {
         object-fit: contain;
         width: 100%;
+        max-height: 300px;
       }
     }
   }
@@ -92,7 +93,23 @@
   }
 }
 
-@media screen and (min-width: 768px) and (max-width: 1024px) {
+@media screen and (max-width: 919px) {
+  .sliderContainer {
+    .button {
+      display: none;
+    }
+
+    .slider {
+      .sliderImageContainer {
+        .sliderImage {
+          max-height: 1000px;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 920px) and (max-width: 1024px) {
   .sliderContainer {
     .button {
       width: 1.5rem;

@@ -39,7 +39,8 @@ button {
 }
 
 section {
-  padding-inline: 24px;
+  padding: 1.5rem;
   min-height: 100dvh;
   height: 100%;
+  overflow: hidden;
 }

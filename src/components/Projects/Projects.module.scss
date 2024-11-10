@@ -12,10 +12,9 @@
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  gap: 4rem;
 
   .title {
-    padding-block-start: calc(80px + 2rem);
+    padding-block-start: calc(80px + 1rem);
     padding-inline-start: 2rem;
     font-size: 2.5rem;
     margin: 0;
@@ -44,6 +43,7 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      height: 100%;
 
       .text {
         margin-block: 0;
@@ -61,20 +61,26 @@
       grid-template-columns: repeat(2, minmax(200px, 1fr));
       width: 100%;
       gap: 1rem;
-      padding-inline-end: 2rem;
+      padding: 1rem;
       justify-items: center;
       margin: 0;
     }
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 919px) {
   .projects {
+    padding-block: 10dvw;
+
     gap: 2rem;
+    
     .title {
-      font-size: 2rem;
+      padding-block-start: 50px;
+      font-size: clamp(2rem, 5dvw, 3rem);
+
       &::after {
-        width: 8rem;
+        width: clamp(5.25rem, 13dvw, 7rem);
+        height: 0.35rem;
       }
     }
     .main {
@@ -86,13 +92,19 @@
         gap: 1rem;
         padding-inline: 2rem;
         justify-items: center;
-        margin: 0;
+        margin: 0 ;
+      }
+
+      .content {
+        .text {
+          font-size: 1rem;
+        }
       }
     }
   }
 }
 
-@media screen and (min-width: 769px) and (max-width: 1024px) {
+@media screen and (min-width: 920px) and (max-width: 1024px) {
   .projects {
     gap: 1rem;
     .main {
@@ -105,7 +117,7 @@
   }
 }
 
-@media screen and (min-width: 769px) and (max-width: 1280px) {
+@media screen and (min-width: 1024px) and (max-width: 1280px) {
   .projects {
     .title {
       font-size: 2rem;

@@ -141,7 +141,7 @@
 
     .resume {
       color: white;
-      font-size: 1.25rem;
+      font-size: clamp(1rem,4dvw,1.25rem);
       font-family: "Poppins", sans-serif;
     }
   }
@@ -164,11 +164,94 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+
+@media screen and (max-width: 375px) {
   .hero {
     flex-direction: column;
-    gap: 2rem;
+    justify-content: start;
+    gap: 4rem;
+    padding-block-start: 4rem;
 
+    .content {
+      flex: 0 0 0;
+      text-align: center;
+      max-width: 80dvw;
+
+      .name {
+        margin-block-end: 1rem;
+        font-size: clamp(1rem, 6dvw, 2rem);
+      }
+
+      .title {
+        font-size: clamp(3rem,10dvw,10rem);
+      }
+
+      .par {
+        font-size: clamp(1rem, 5dvw, 2rem);
+      }
+    }
+
+    .imgWrapper {
+      width: 60dvw;
+      min-width: auto;
+      margin-inline: 0;
+      margin-block-end: 4rem;
+    }
+
+    .resumeWrapper {
+      padding: 8px 16px;
+      .resume {
+        font-size: clamp(0.85rem, 4dvw, 2rem);
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 376px) and (max-width: 920px) {
+  .hero {
+    flex-direction: column;
+    justify-content: start;
+    gap: 10dvw;
+    padding-block-start: 4rem;
+    padding-block-end: 10dvw;
+    
+    .content {
+      flex: 0 0 0;
+      text-align: center;
+      max-width: 80dvw;
+
+      .name {
+        margin-block-end: 1rem;
+        font-size: clamp(1rem, 6dvw, 2rem);
+      }
+
+      .title {
+        font-size: clamp(3rem,10dvw,10rem);
+      }
+
+      .par {
+        font-size: clamp(1rem, 5dvw, 2rem);
+      }
+    }
+
+    .imgWrapper {
+      width: 60dvw;
+      margin-inline: 0;
+      max-width: 380px;
+    }
+
+    .resumeWrapper {
+      padding: 8px 16px;
+      .resume {
+        font-size: clamp(0.85rem, 4dvw, 2rem);
+      }
+    }
+  }
+}
+
+
+@media screen and (min-width: 921px) and (max-width: 1024px) {
+  .hero {
     .content {
       text-align: center;
       padding: 0;
@@ -179,26 +262,6 @@
       .title {
         font-size: clamp(1.5rem, 5dvw, 3rem);
         margin-block-end: 1rem;
-      }
-
-      .par {
-        font-size: clamp(1rem, 5dvw, 1.5rem);
-      }
-    }
-
-    .imgWrapper {
-      width: 100%;
-      max-width: 50dvw;
-      margin: 0 auto;
-    }
-  }
-}
-
-@media screen and (min-width: 769px) and (max-width: 1280px) {
-  .hero {
-    .content {
-      .title {
-        font-size: clamp(1.5rem, 5dvw, 4rem);
       }
 
       .par {

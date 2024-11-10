@@ -95,13 +95,31 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 919px) {
   .project {
-    max-width: 700px;
+    max-width: 500px;
+    .card {
+      .projectContent {
+        gap: 4dvw;
+        .projectName {
+          font-size: clamp(1rem, 7dvw, 3rem);
+        }
+
+        .shortDesc {
+          font-size: clamp(0.5rem, 3dvw, 2rem);
+        }
+
+        .techStack {
+          .techIcon {
+            height: clamp(1rem, 7dvw, 4rem);
+          }
+        }
+      }
+    }
   }
 }
 
-@media screen and (min-width: 769px) and (max-width: 1024px) {
+@media screen and (min-width: 920px) and (max-width: 1024px) {
   .project {
     .card {
       .projectContent {

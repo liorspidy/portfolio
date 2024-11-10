@@ -4,7 +4,6 @@ import githubIcon from "../../../assets/logos/github.svg";
 import Slider from "../../../UI/Slider/Slider";
 
 const PickedProject = ({ project }) => {
-
   return (
     <div className={classes.pickedProject} key={project.id}>
       <h2 className={classes.title}>{project?.name}</h2>
@@ -15,6 +14,7 @@ const PickedProject = ({ project }) => {
             className={`${classes.link} ${classes.icon}`}
             href={project?.github}
             target="_blank"
+            rel="noopener noreferrer"
           >
             <img className={classes.icon} src={githubIcon} alt="GitHub" />
           </a>
@@ -24,6 +24,7 @@ const PickedProject = ({ project }) => {
             className={`${classes.link} ${classes.projectlink}`}
             href={project?.link}
             target="_blank"
+            rel="noopener noreferrer"
           >
             Visit Project
           </a>

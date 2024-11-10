@@ -5,9 +5,13 @@ import { motion } from "framer-motion";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import { useEffect, useState } from "react";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 
 const Header = ({ mainRef }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [showHeader, setShowHeader] = useState(false);
+
   const navMap = [
     { name: "home", link: "#home" },
     { name: "about", link: "#about" },
@@ -24,7 +28,7 @@ const Header = ({ mainRef }) => {
         setScrolled(false);
       }
     };
-    
+
     handleScroll();
     window.addEventListener("scroll", handleScroll);
 
@@ -39,6 +43,14 @@ const Header = ({ mainRef }) => {
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth" });
     }
+
+    if(showHeader) {
+      setShowHeader(false);
+    }
+  };
+
+  const stoggleHeaderHandler = () => {
+    setShowHeader((prevState) => !prevState);
   };
 
   return (
@@ -53,74 +65,89 @@ const Header = ({ mainRef }) => {
         duration: 0.5,
       }}
     >
-      <motion.a
-        href="/"
-        className={classes.logoWrapper}
-        whileHover={{ scale: 1.1 }}
-      >
-        <img
-          className={classes.logoIcon}
-          src={logo}
-          alt="logo"
-          loading="lazy"
+      <button className={classes.mobile} onClick={stoggleHeaderHandler}>
+        <MenuIcon
+          sx={{
+            fontSize: 48,
+          }}
         />
-      </motion.a>
+      </button>
+      <div
+        className={`${classes.desktop} ${scrolled ? classes.scrolled : ""} ${
+          showHeader ? classes.show : ""
+        }`}
+      >
+        {/* {showHeader && (
+          <button className={classes.closeImage} onClick={stoggleHeaderHandler}>
+            <CloseIcon />
+          </button>
+        )} */}
+        <motion.a
+          href="/"
+          className={classes.logoWrapper}
+          whileHover={{ scale: 1.1 }}
+        >
+          <img
+            className={classes.logoIcon}
+            src={logo}
+            alt="logo"
+            loading="lazy"
+          />
+        </motion.a>
 
-      <div className={classes.rightSide}>
-        <nav className={classes.nav}>
-          <ul className={classes.list}>
-            {navMap.map((item) => (
-              <motion.li
-                key={item.name}
-                className={classes.item}
-              >
-                <a
-                  className={classes.link}
-                  href={`${item.link}`}
-                  onClick={(event) => linkHandler(event, item.link)}
-                >
-                  {item.name.toUpperCase()}
-                </a>
-              </motion.li>
-            ))}
-          </ul>
-        </nav>
+        <div className={classes.rightSide}>
+          <nav className={classes.nav}>
+            <ul className={classes.list}>
+              {navMap.map((item) => (
+                <motion.li key={item.name} className={classes.item}>
+                  <a
+                    className={classes.link}
+                    href={`${item.link}`}
+                    onClick={(event) => linkHandler(event, item.link)}
+                  >
+                    {item.name.toUpperCase()}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </nav>
 
-        <div className={classes.social}>
-          <motion.a
-            className={classes.link}
-            href="https://www.linkedin.com/in/lior-fridman-603b22214/"
-            target="_blank"
-          >
-            <LinkedInIcon
-              sx={{
-                scale: 1.5,
-                color: "white",
-                transition: "color 0.3s ease",
-                "&:hover": {
-                  color: scrolled ? "#8489e7" : "#000000",
+          <div className={classes.social}>
+            <motion.a
+              className={classes.link}
+              href="https://www.linkedin.com/in/lior-fridman-603b22214/"
+              target="_blank"
+            >
+              <LinkedInIcon
+                sx={{
+                  scale: 1.5,
+                  color: "white",
                   transition: "color 0.3s ease",
-                },
-              }}
-            />
-          </motion.a>
-          <motion.a
-            className={classes.link}
-            href="https://github.com/liorspidy?tab=repositories"
-            target="_blank"
-          >
-            <GitHubIcon
-              sx={{
-                scale: 1.5,
-                color: "white",
-                transition: "color 0.3s ease",
-                "&:hover": {
-                  color: scrolled ? "#8489e7" : "#000000",
+                  "&:hover": {
+                    color: scrolled ? "#8489e7" : "#000000",
+                    transition: "color 0.3s ease",
+                  },
+                }}
+              />
+            </motion.a>
+            <motion.a
+              className={classes.link}
+              href="https://github.com/liorspidy?tab=repositories"
+              target="_blank"
+            >
+              <GitHubIcon
+                sx={{
+                  scale: 1.5,
+                  color: "white",
                   transition: "color 0.3s ease",
-                },
-              }}
-            />
-          </motion.a>
+                  "&:hover": {
+                    color: scrolled ? "#8489e7" : "#000000",
+                    transition: "color 0.3s ease",
+                  },
+                }}
+              />
+            </motion.a>
+          </div>
         </div>
       </div>
     </motion.header>

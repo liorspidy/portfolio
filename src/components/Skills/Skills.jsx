@@ -50,7 +50,7 @@ const Skills = () => {
 
   return (
     <section className={classes.skills} ref={elementRef} id="skills">
-      <h2 className={classes.title}>Skills & Technologies</h2>
+      <h2 className={classes.title}>Awesome Skills</h2>
       <div className={classes.main}>
         <ul className={classes.list}>{logosList}</ul>
 

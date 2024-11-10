@@ -82,7 +82,7 @@ const Hero = () => {
             role="button"
             href={resume}
             download="Lior Fridman CV.pdf"
-            className={`${classes.resume}`}
+            className={classes.resume}
           >
             Download CV
           </a>

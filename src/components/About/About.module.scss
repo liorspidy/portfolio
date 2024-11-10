@@ -12,17 +12,17 @@
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  gap: 6rem;
+  // gap: 4rem;
 
   .title {
-    padding-block-start: calc(80px + 2rem);
+    padding-block-start: calc(80px + 1rem);
     padding-inline-start: 2rem;
     font-size: 2.5rem;
     margin: 0;
 
     &::after {
       content: "";
-      width: 7rem;
+      width: 6.5rem;
       height: 0.5rem;
       display: block;
       background-color: #3e3e3e;
@@ -35,9 +35,10 @@
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     height: 100%;
-    align-items: start;
+    align-items: center;
     justify-items: center;
     position: relative;
+    top: -2rem;
 
     .content {
       display: flex;
@@ -106,7 +107,7 @@
 
         &.spiderman {
           position: absolute;
-          top: 50%;
+          top: 40%;
           left: 35%;
           transform: translate(-50%, -50%);
           max-width: min(10dvw, 160px);
@@ -187,9 +188,65 @@
   }
 }
 
-@media screen and (min-width: 769px) and (max-width: 1024px){
+@media screen and (max-width: 919px) {
+  .about {
+    gap: 6dvw;
+    padding-block: 10dvw;
+
+    .title {
+      padding-block-start: 4dvh;
+      font-size: clamp(2rem, 5dvw, 3rem);
+
+      &::after {
+        width: clamp(5.25rem, 13dvw, 7rem);
+        height: 0.35rem;
+      }
+    }
+
+    .main {
+      flex: 1 0 0;
+      display: flex;
+      gap: 4rem;
+      height: 100%;
+      justify-items: flex-end;
+      position: relative;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      align-items: center;
+      top: 0;
+      
+      .images{
+        .imageContainer {
+          &.me {
+            max-width: min(70dvw, 480px);
+          }
+
+          &.controller {
+            max-width: min(24dvw, 200px);
+          }
+
+          &.spiderman {
+            max-width: min(16dvw, 200px);
+            top: 45%;
+            left: 25%;
+          }
+        }
+      }
+      .content {
+        gap: 0;
+        .text {
+          padding-inline-end: 2rem;
+          font-size: clamp(0.9rem, 2.5vw, 1.5rem);
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 920px) and (max-width: 1024px){
   .about {
     gap: 2rem;
+
     .title {
       font-size: 2rem;
 
@@ -200,7 +257,7 @@
     }
 
     .main {
-      padding-block-end: 2rem;
+      padding-block-end: 2rem;      
       .content {
         gap: 0;
         .text {
