@@ -180,8 +180,7 @@
     transform: perspective(900px) rotateY(15deg) rotateX(10deg) translateX(0);
   }
   50% {
-    transform: perspective(900px) rotateY(20deg) rotateX(15deg)
-      translateX(0);
+    transform: perspective(900px) rotateY(20deg) rotateX(15deg) translateX(0);
   }
   100% {
     transform: perspective(900px) rotateY(15deg) rotateX(10deg) translateX(0);
@@ -215,8 +214,8 @@
       justify-content: flex-end;
       align-items: center;
       top: 0;
-      
-      .images{
+
+      .images {
         .imageContainer {
           &.me {
             max-width: min(70dvw, 480px);
@@ -239,15 +238,19 @@
 
         .text {
           padding-inline-end: 2rem;
-          font-size: clamp(0.9rem, 2.5vw, 1.5rem);
+          font-size: clamp(0.9rem, 5dvw, 1.25rem);
           padding-inline: 0;
+
+          &:last-child {
+            margin-block-start: 0;
+          }
         }
       }
     }
   }
 }
 
-@media screen and (min-width: 920px) and (max-width: 1024px){
+@media screen and (min-width: 920px) and (max-width: 1024px) {
   .about {
     gap: 2rem;
 
@@ -261,7 +264,7 @@
     }
 
     .main {
-      padding-block-end: 2rem;      
+      padding-block-end: 2rem;
       .content {
         gap: 0;
         .text {

@@ -41,8 +41,8 @@ const Hero = () => {
     <section className={classes.hero} id="home" ref={elementRef}>
       <motion.div
         className={classes.content}
-        initial={{ x: -50, opacity: 0 }}
-        animate={isVisible ? { x: 0, opacity: 1 } : {}}
+        initial={{ y: -50, opacity: 0 }}
+        animate={isVisible ? { y: 0, opacity: 1 } : {}}
         transition={{
           type: "spring",
           stiffness: 100,
@@ -91,8 +91,8 @@ const Hero = () => {
 
       <motion.div
         className={classes.imgWrapper}
-        initial={{ x: 50, opacity: 0 }}
-        animate={isVisible ? { x: 0, opacity: 1 } : {}}
+        initial={{ y: 50, opacity: 0 }}
+        animate={isVisible ? { y: 0, opacity: 1 } : {}}
         transition={{
           type: "spring",
           stiffness: 100,

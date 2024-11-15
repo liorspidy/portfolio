@@ -5,6 +5,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  top: -6rem;
 
   .item {
     list-style: none;
@@ -28,7 +29,7 @@
       transform: translate(0%, -50%) translateX(0) perspective(500px)
         rotateY(40deg);
       width: 35%;
-      height: 100%;
+      height: 50%;
       .card {
         filter: blur(1px) brightness(0.6);
       }
@@ -42,7 +43,7 @@
       inset-block-start: 50%;
       transform: translate(0%, -50%) translateX(25%);
       width: 65%;
-      height: 100%;
+      height: 50%;
       z-index: 100;
     }
 
@@ -51,7 +52,7 @@
       transform: translate(100%, -50%) translateX(85%) perspective(500px)
         rotateY(-40deg);
       width: 35%;
-      height: 100%;
+      height: 50%;
       z-index: 50;
       .card {
         filter: blur(1px) brightness(0.6);
@@ -155,6 +156,15 @@
 @media screen and (max-width: 919px) {
   .InfinitySlider {
     height: 50dvw;
+    top: 0rem;
+
+    .item {
+      height: 100%;
+
+      &.child-2,&.child-3,&.child-4 {
+        height: 100%;
+      }
+    }
   }
 }
 

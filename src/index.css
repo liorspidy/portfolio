@@ -43,6 +43,5 @@ section {
   padding: 1.5rem;
   min-height: 100dvh;
   height: 100%;
-  overflow: hidden;
   box-sizing: border-box;
 }
