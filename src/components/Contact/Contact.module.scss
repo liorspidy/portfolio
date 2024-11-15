@@ -7,9 +7,9 @@
   display: flex;
   flex-direction: column;
   gap: 4rem;
+  padding-block-start: calc(80px + 2rem);
 
   .title {
-    padding-block-start: calc(80px + 1rem);
     padding-inline-start: 2rem;
     font-size: 2.5rem;
     margin: 0;
@@ -31,6 +31,7 @@
     justify-items: center;
     gap: 2rem;
     height: 100%;
+    padding-inline: 2rem;
 
     .content {
       display: flex;
@@ -39,16 +40,9 @@
       padding-inline-start: 2rem;
 
       .text {
-        &:first-child {
-          margin-block-start: 0;
-        }
-
-        &:last-child {
-          margin-block-end: 0;
-        }
 
         text-align: center;
-        font-size: clamp(1.5em, 5dvw, 2em);
+        font-size: clamp(1.5em, 5dvw, 1.75em);
         max-width: 70dvw;
 
         .highlight {
@@ -58,16 +52,40 @@
       }
     }
   }
+
+  .formSection {
+    display: grid;
+    gap: 4rem;
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+
+    .letsMeetImageWrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      max-height: 480px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
 }
 
 @media screen and (max-width: 919px) {
   .contact {
-    gap: 6dvw;
+    gap: 10dvw;
     padding-block: 10dvw;
 
     .title {
       padding-block-start: 50px;
       font-size: clamp(2rem, 5dvw, 3rem);
+      padding-inline: 0;
 
       &::after {
         width: clamp(8.5rem, 22dvw, 12rem);
@@ -78,17 +96,19 @@
     .main {
       flex: 1 0 0;
       display: flex;
-      gap: 4rem;
       height: 100%;
       align-items: center;
       justify-content: flex-start;
-      padding-inline: 2rem;
+      padding-inline: 1rem;
 
       .content {
         gap: 0;
+        padding-inline: 0;
+
         .text {
           padding-inline-end: 2rem;
           font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+          padding-inline: 0;
 
           &:last-child {
             margin-block-start: 0;
@@ -96,79 +116,10 @@
         }
       }
     }
-  }
-}
 
-@media screen and (max-width: 920px) {
-    .contact {
-      .main {
-        padding-inline: 0rem;
-        gap: 2rem;
-
-        .content {
-            gap: 0;
-            padding-inline-start: 0rem;
-
-            .text {
-              padding-inline-end: 0rem;
-              font-size: 1.25rem;
-              max-width: 80dvw;
-            }
-        }
-      }
-    }
-  }
-
-@media screen and (min-width: 920px) and (max-width: 1024px) {
-  .contact {
-    gap: 2rem;
-
-    .title {
-      font-size: 2rem;
-      padding-block-start: calc(80px + 0.5em);
-
-      &::after {
-        width: 5.5rem;
-        height: 0.35rem;
-      }
-    }
-    .main {
-      padding-block-start: 1rem;
-
-      .content {
-        gap: 0;
-        .text {
-          padding-inline-end: 2rem;
-          font-size: 1.25rem;
-
-          &:last-child {
-            margin-block-start: 0;
-          }
-        }
-      }
-    }
-  }
-}
-
-@media screen and (min-width: 1025px) and (max-width: 1280px) {
-  .contact {
-    .title {
-      font-size: 2rem;
-
-      &::after {
-        width: 5.5rem;
-        height: 0.35rem;
-      }
-    }
-    .main {
-      padding-block-end: 2rem;
-      .content {
-        gap: 0;
-        .text {
-          padding-inline-end: 2rem;
-          font-size: 1.15rem;
-        }
-      }
+    .formSection {
+      display: flex;
+      flex-direction: column;
     }
   }
 }

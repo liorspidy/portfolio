@@ -13,7 +13,7 @@ const Skills = () => {
   const logosList = logos.map((logo) => (
     <motion.li
       initial={{ y: 50, opacity: 0 }}
-      whileHover={{ scale: 1.1 }}
+      whileHover={{ scale: 1.2 }}
       animate={
         isVisible
           ? {

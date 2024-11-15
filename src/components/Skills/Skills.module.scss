@@ -97,12 +97,13 @@
 
 @media screen and (max-width: 919px) {
   .skills {
-    gap: 6dvw;
+    gap: 10dvw;
     padding-block: 10dvw;
 
     .title {
       padding-block-start: 50px;
       font-size: clamp(2rem, 5dvw, 3rem);
+      padding-inline: 0;
 
       &::after {
         width: clamp(10rem, 26dvw, 12.5rem);
@@ -122,9 +123,12 @@
 
       .content {
         gap: 0;
+        padding-inline: 0;
+
         .text {
           padding-inline-end: 2rem;
           font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+          padding-inline: 0;
 
           &:last-child {
             margin-block-start: 0;

@@ -76,6 +76,7 @@ const Slider = ({ project }) => {
         className={classes.sliderImage}
         src={image}
         alt={project.name}
+        loading="lazy"
       />
     </li>
   ));

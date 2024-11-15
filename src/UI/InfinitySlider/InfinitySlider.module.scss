@@ -1,0 +1,178 @@
+.InfinitySlider {
+  padding: 0;
+  margin: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  .item {
+    list-style: none;
+    position: absolute;
+    overflow: hidden;
+    width: 0;
+    height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+
+    &.child-1 {
+      inset-block-start: 50%;
+      inset-inline-end: 100%;
+      transform: translate(0%, -50%) translateX(50%);
+    }
+
+    &.child-2 {
+      inset-block-start: 50%;
+      transform: translate(0%, -50%) translateX(0) perspective(500px)
+        rotateY(40deg);
+      width: 35%;
+      height: 100%;
+      .card {
+        filter: blur(1px) brightness(0.6);
+      }
+
+      .itemContent {
+        opacity: 0;
+      }
+    }
+
+    &.child-3 {
+      inset-block-start: 50%;
+      transform: translate(0%, -50%) translateX(25%);
+      width: 65%;
+      height: 100%;
+      z-index: 100;
+    }
+
+    &.child-4 {
+      inset-block-start: 50%;
+      transform: translate(100%, -50%) translateX(85%) perspective(500px)
+        rotateY(-40deg);
+      width: 35%;
+      height: 100%;
+      z-index: 50;
+      .card {
+        filter: blur(1px) brightness(0.6);
+      }
+
+      .itemContent {
+        opacity: 0;
+      }
+    }
+
+    &.child-5 {
+      inset-block-start: 50%;
+      inset-inline-end: 100%;
+      transform: translate(0%, -50%) translateX(50%);
+    }
+
+    .card {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      border-radius: 8px;
+      color: white;
+      border: none;
+      position: relative;
+      padding: 0;
+      filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.202));
+      transition: all 0.3s ease;
+      cursor: pointer;
+      width: 100%;
+
+      &::after {
+        content: "";
+        inset: 0;
+        opacity: 1;
+        position: absolute;
+        background-color: rgba(98, 98, 98, 0.741);
+        transition: opacity 0.3s;
+        z-index: 0;
+      }
+
+      .itemContent {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        transition: opacity 0.3s;
+
+        .itemName {
+          font-size: clamp(1rem, 2dvw, 1.75rem);
+          margin-bottom: 0;
+          position: relative;
+          margin: 0;
+        }
+
+        .shortDesc {
+          margin: 0;
+          padding-inline: 1rem;
+          font-size: clamp(0.75rem, 1dvw, 1.25rem);
+        }
+
+        .techStack {
+          position: relative;
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+
+          .techIcon {
+            filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.23));
+            height: clamp(1.5rem, 2.5vw, 2.5rem);
+            width: auto;
+            .icon {
+              height: 100%;
+              width: auto;
+            }
+          }
+        }
+      }
+
+      .itemImage {
+        border-radius: 8px;
+        position: absolute;
+        inset: 0;
+        .image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+
+          &.wordsPlay {
+            object-position: 0 40%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 919px) {
+  .InfinitySlider {
+    height: 50dvw;
+  }
+}
+
+@media screen and (min-width: 920px) {
+  .InfinitySlider {
+    height: 50dvw;
+
+    .card {
+      &:hover {
+        filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.202)) blur(0) brightness(1);
+        transition: all 0.3s;
+        &::after {
+          opacity: 0;
+        }
+        .itemContent {
+          opacity: 0;
+        }
+      }
+    }
+  }
+}

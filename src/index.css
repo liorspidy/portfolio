@@ -15,6 +15,7 @@ a {
   font-weight: 500;
   color: #171717;
   text-decoration: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 a:hover {
   cursor: pointer;
@@ -43,4 +44,5 @@ section {
   min-height: 100dvh;
   height: 100%;
   overflow: hidden;
+  box-sizing: border-box;
 }

@@ -28,28 +28,26 @@ const Projects = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  useEffect(() => {
-    if (currentProject && contentRef && isMobile) {
-      const { top } = contentRef.current.getBoundingClientRect();
-      window.scrollTo({
-        top: window.scrollY + top,
-        behavior: "smooth",
-      });
-    }
-  }, [currentProject, isMobile]);
+  // useEffect(() => {
+  //   if (currentProject && contentRef && isMobile) {
+  //     const { top } = contentRef.current.getBoundingClientRect();
+  //     window.scrollTo({
+  //       top: window.scrollY + top,
+  //       behavior: "smooth",
+  //     });
+  //   }
+  // }, [currentProject, isMobile]);
 
   return (
     <section className={classes.projects} ref={elementRef} id="projects">
       <h2 className={classes.title}>Cool Projects</h2>
       <div className={classes.main}>
-        <ul className={classes.list}>
-          <ProjectsList
-            projects={projects}
-            isVisible={isVisible}
-            currentProject={currentProject}
-            setCurrentProject={setCurrentProject}
-          />
-        </ul>
+        <ProjectsList
+          projects={projects}
+          isVisible={isVisible}
+          currentProject={currentProject}
+          setCurrentProject={setCurrentProject}
+        />
         <div className={classes.content} ref={contentRef}>
           {!currentProject && (
             <p className={classes.text}>
@@ -57,7 +55,7 @@ const Projects = () => {
               Press one for more details.
             </p>
           )}
-          {currentProject && <PickedProject project={currentProject} />}
+          {currentProject && <PickedProject isMobile={isMobile} project={currentProject} />}
         </div>
       </div>
     </section>
