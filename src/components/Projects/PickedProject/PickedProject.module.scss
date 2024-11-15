@@ -60,6 +60,7 @@
       &.icon {
         border-radius: 50%;
         height: clamp(2rem, 3vw, 3rem);
+        aspect-ratio: 1/1;
         background-color: white;
         .icon {
           width: 100%;

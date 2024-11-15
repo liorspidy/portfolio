@@ -1,12 +1,26 @@
 /* eslint-disable react/prop-types */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import classes from "./InfinitySlider.module.scss";
 import { motion } from "framer-motion";
 
 const InfinitySlider = (props) => {
   const { items, isVisible, currentItem, setCurrentItem, logos } = props;
-
   const [orderedList, setOrderedList] = useState([3, 4, 5, 1, 2]);
+  const touchDelta = useRef(0);
+  const touchStart = useRef(0);
+  const carouselRef = useRef(null);
+
+  const slideLeft = (list, lastItem) => {
+    list.pop();
+    list.unshift(lastItem);
+    setOrderedList(list);
+  };
+
+  const slideRight = (list, firstItem) => {
+    list.shift();
+    list.push(firstItem);
+    setOrderedList(list);
+  };
 
   const itemPressHandler = (item, index) => {
     const newOrderdList = [...orderedList];
@@ -15,20 +29,86 @@ const InfinitySlider = (props) => {
 
     switch (orderedList[index]) {
       case 4:
-        newOrderdList.pop();
-        newOrderdList.unshift(lastItem);
+        slideLeft(newOrderdList, lastItem);
         break;
       case 2:
-        newOrderdList.shift();
-        newOrderdList.push(firstItem);
+        slideRight(newOrderdList, firstItem);
         break;
       default:
         break;
     }
-
-    setOrderedList(newOrderdList);
     setCurrentItem(item);
   };
+
+  const touchStartHandler = (event) => {
+    touchStart.current = event.touches[0].clientX;
+  };
+
+  const touchMoveHandler = (event) => {
+    const touchCurrent = event.touches[0].clientX;
+    touchDelta.current = touchStart.current - touchCurrent;
+  };
+
+  const touchEndHandler = () => {
+    const newOrderdList = [...orderedList];
+
+    // If the touchDelta is greater than 20, slide left
+    if (touchDelta.current > 20) {
+      const lastItem = orderedList[orderedList.length - 1];
+      slideLeft(newOrderdList, lastItem);
+      // If currentItem is not set, set it to the last item
+      if(!currentItem) {
+        const nextItem = items.find((item) => item.id === 2);
+        setCurrentItem(nextItem);
+      } else {
+        // If currentItem is set, find the next item
+        const currentItemId = currentItem.id;
+        const nextItem = items.find((item) => {
+          if(currentItemId === items.length) {
+            return item.id === 1;
+          }
+          return item.id === currentItemId + 1;
+        });
+        setCurrentItem(nextItem);
+      }
+      // If the touchDelta is less than -20, slide right
+    } else if (touchDelta.current < -20) {
+      const firstItem = newOrderdList[0];
+      slideRight(newOrderdList, firstItem);
+      // If currentItem is not set, set it to the first item
+      if(!currentItem) {
+        const previousItem = items.find((item) => item.id === items.length);
+        setCurrentItem(previousItem);
+      } else {
+        // If currentItem is set, find the previous item
+        const currentItemId = currentItem.id;
+        const previousItem = items.find((item) => {
+          if(currentItemId === 1) {
+            return item.id === items.length;
+          }
+          return item.id === currentItemId - 1;
+        });
+        setCurrentItem(previousItem);
+      }
+    }
+
+    touchDelta.current = 0;
+  };
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+
+    carousel.addEventListener("touchstart", touchStartHandler);
+    carousel.addEventListener("touchmove", touchMoveHandler);
+    carousel.addEventListener("touchend", touchEndHandler);
+
+    return () => {
+      carousel.removeEventListener("touchstart", touchStartHandler);
+      carousel.removeEventListener("touchmove", touchMoveHandler);
+      carousel.removeEventListener("touchend", touchEndHandler);
+    };
+  }, [orderedList]);
 
   const itemsList = items.map((item, index) => (
     <li
@@ -37,9 +117,7 @@ const InfinitySlider = (props) => {
       id={item.id}
     >
       <button
-        className={`${classes.card} ${
-          currentItem?.id === item.id ? classes.picked : ""
-        }`}
+        className={classes.card}
         onClick={itemPressHandler.bind(null, item, index)}
       >
         <div className={classes.itemContent}>
@@ -51,7 +129,12 @@ const InfinitySlider = (props) => {
               return (
                 <div key={tech} className={classes.techIcon}>
                   {techIcon ? (
-                    <img className={classes.icon} src={techIcon} alt={tech} loading="lazy"/>
+                    <img
+                      className={classes.icon}
+                      src={techIcon}
+                      alt={tech}
+                      loading="lazy"
+                    />
                   ) : null}
                 </div>
               );
@@ -73,6 +156,7 @@ const InfinitySlider = (props) => {
 
   return (
     <motion.ul
+      ref={carouselRef}
       initial={{ y: 50, opacity: 0 }}
       animate={isVisible ? { y: 0, opacity: 1 } : {}}
       transition={{

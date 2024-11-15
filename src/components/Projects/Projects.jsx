@@ -28,6 +28,12 @@ const Projects = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    if (isVisible) {
+      setCurrentProject(projects[0])
+    }
+  },[isVisible , projects])
+
   return (
     <section className={classes.projects} ref={elementRef} id="projects">
       <h2 className={classes.title}>Cool Projects</h2>
