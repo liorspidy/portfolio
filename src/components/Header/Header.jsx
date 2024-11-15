@@ -11,6 +11,7 @@ import CloseIcon from "@mui/icons-material/Close";
 const Header = ({ mainRef }) => {
   const [scrolled, setScrolled] = useState(false);
   const [showHeader, setShowHeader] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const navMap = [
     { name: "home", link: "#home" },
@@ -53,6 +54,21 @@ const Header = ({ mainRef }) => {
     setShowHeader((prevState) => !prevState);
   };
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 1024) {
+        setIsMobile(true);
+      } else {
+        setIsMobile(false);
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <motion.header
       className={`${classes.header} ${scrolled ? classes.scrolled : ""}`}
@@ -77,11 +93,6 @@ const Header = ({ mainRef }) => {
           showHeader ? classes.show : ""
         }`}
       >
-        {/* {showHeader && (
-          <button className={classes.closeImage} onClick={stoggleHeaderHandler}>
-            <CloseIcon />
-          </button>
-        )} */}
         <motion.a
           href="/"
           className={classes.logoWrapper}
@@ -124,7 +135,7 @@ const Header = ({ mainRef }) => {
                   color: "white",
                   transition: "color 0.3s ease",
                   "&:hover": {
-                    color: scrolled ? "#8489e7" : "#000000",
+                    color: scrolled ? "#8489e7" : isMobile ? "#8489e7" : "#000000",
                     transition: "color 0.3s ease",
                   },
                 }}
@@ -141,7 +152,7 @@ const Header = ({ mainRef }) => {
                   color: "white",
                   transition: "color 0.3s ease",
                   "&:hover": {
-                    color: scrolled ? "#8489e7" : "#000000",
+                    color: scrolled ? "#8489e7" : isMobile ? "#8489e7" : "#000000",
                     transition: "color 0.3s ease",
                   },
                 }}

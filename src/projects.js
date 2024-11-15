@@ -50,7 +50,7 @@ export const projectsData = [
     {
       id: 3,
       name: "Sensors Stories",
-      shortDesc: "A site to showcase and sell Ketty Birman’s children’s book",
+      shortDesc: "A site to showcase Ketty Birman’s children’s book",
       desc: "This project is a playful, interactive web app, designed to bring Ketty Birman's Stories of the Senses to digital life. Created for young readers and families, the book engages kids in a sensory journey with colorful storytelling, and personalized character experiences. it was built with React, Node.js, and CSS.",
       github: "https://github.com/liorspidy/sensorsStories",
       link: "https://kettybirman.netlify.app",

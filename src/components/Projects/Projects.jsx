@@ -28,16 +28,6 @@ const Projects = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // useEffect(() => {
-  //   if (currentProject && contentRef && isMobile) {
-  //     const { top } = contentRef.current.getBoundingClientRect();
-  //     window.scrollTo({
-  //       top: window.scrollY + top,
-  //       behavior: "smooth",
-  //     });
-  //   }
-  // }, [currentProject, isMobile]);
-
   return (
     <section className={classes.projects} ref={elementRef} id="projects">
       <h2 className={classes.title}>Cool Projects</h2>

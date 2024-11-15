@@ -40,7 +40,6 @@
       padding-inline-start: 2rem;
 
       .text {
-
         text-align: center;
         font-size: clamp(1.5em, 5dvw, 1.75em);
         max-width: 70dvw;
@@ -107,7 +106,7 @@
 
         .text {
           padding-inline-end: 2rem;
-          font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+          font-size: clamp(0.9rem, 5dvw, 1.5rem);
           padding-inline: 0;
 
           &:last-child {

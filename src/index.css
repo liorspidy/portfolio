@@ -20,6 +20,7 @@ a {
 a:hover {
   cursor: pointer;
   color: #292929;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -37,11 +38,15 @@ h1 {
 button {
   font-family: 'Poppins', sans-serif;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 section {
   padding: 1.5rem;
-  min-height: 100dvh;
-  height: 100%;
+  min-height: 100svh;
   box-sizing: border-box;
+}
+
+p,h1,h2,h3,h4,h5,h6,span, a {
+  user-select: none;
 }

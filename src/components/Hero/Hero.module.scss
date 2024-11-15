@@ -28,7 +28,6 @@
       font-family: "Press Start 2P", sans-serif;
       font-family: "Poppins", sans-serif;
       display: inline-block;
-      user-select: none;
       position: relative;
       margin: 0;
       margin-block-end: 2rem;
@@ -170,8 +169,8 @@
   .hero {
     flex-direction: column;
     justify-content: start;
-    gap: 4rem;
-    padding-block-start: 4rem;
+    gap: 2rem;
+    padding-block-start: 1rem;
 
     .content {
       flex: 0 0 0;
@@ -180,7 +179,7 @@
 
       .name {
         margin-block-end: 1rem;
-        font-size: clamp(1rem, 6dvw, 2rem);
+        font-size: clamp(1rem, 4dvw, 1.5rem);
       }
 
       .title {
@@ -193,7 +192,7 @@
     }
 
     .imgWrapper {
-      width: 60dvw;
+      width: 50dvw;
       min-width: auto;
       margin-inline: 0;
       margin-block-end: 4rem;
@@ -223,7 +222,7 @@
 
       .name {
         margin-block-end: 1rem;
-        font-size: clamp(1rem, 6dvw, 2rem);
+        font-size: clamp(1rem, 4dvw, 1.5rem);
       }
 
       .title {
