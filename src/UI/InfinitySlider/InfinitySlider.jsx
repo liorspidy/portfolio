@@ -1,60 +1,51 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef } from "react";
 import classes from "./InfinitySlider.module.scss";
 import { motion } from "framer-motion";
 
-const InfinitySlider = (props) => {
-  const { items, isVisible, currentItem, setCurrentItem, logos } = props;
-  const [orderedList, setOrderedList] = useState([3, 4, 5, 1, 2]);
+const InfinitySlider = memo(function InfinitySlider({items, isVisible, currentItem, setCurrentItem, logos}) {
+
+  const orderedListRef = useRef([3, 4, 5, 1, 2]);
   const touchDelta = useRef(0);
   const touchStart = useRef(0);
   const carouselRef = useRef(null);
 
-  const slideLeft = (list, lastItem) => {
-    list.pop();
+  const slideLeft = useCallback(() => {
+    const list = [...orderedListRef.current];
+    const lastItem = list.pop();
     list.unshift(lastItem);
-    setOrderedList(list);
-  };
+    orderedListRef.current = list;
+  }, []);
 
-  const slideRight = (list, firstItem) => {
-    list.shift();
+  const slideRight = useCallback(() => {
+    const list = [...orderedListRef.current];
+    const firstItem = list.shift();
     list.push(firstItem);
-    setOrderedList(list);
-  };
+    orderedListRef.current = list;
+  }, []);
 
-  const itemPressHandler = (item, index) => {
-    const newOrderdList = [...orderedList];
-    const firstItem = newOrderdList[0];
-    const lastItem = newOrderdList[newOrderdList.length - 1];
-
-    switch (orderedList[index]) {
-      case 4:
-        slideLeft(newOrderdList, lastItem);
-        break;
-      case 2:
-        slideRight(newOrderdList, firstItem);
-        break;
-      default:
-        break;
-    }
+  const itemPressHandler = useCallback((item, index) => {
+    const list = [...orderedListRef.current];
+    if (list[index] === 4) slideLeft();
+    if (list[index] === 2) slideRight();
     setCurrentItem(item);
-  };
+  }, [setCurrentItem, slideLeft, slideRight]);
 
-  const touchStartHandler = (event) => {
+  const touchStartHandler = useCallback((event) => {
     touchStart.current = event.touches[0].clientX;
-  };
+  }, []);
 
-  const touchMoveHandler = (event) => {
+  const touchMoveHandler = useCallback((event) => {
     const touchCurrent = event.touches[0].clientX;
     touchDelta.current = touchStart.current - touchCurrent;
-  };
+  }, []);
 
   const touchEndHandler = () => {
-    const newOrderdList = [...orderedList];
+    const newOrderdList = [...orderedListRef.current];
 
     // If the touchDelta is greater than 20, slide left
     if (touchDelta.current > 20) {
-      const lastItem = orderedList[orderedList.length - 1];
+      const lastItem = orderedListRef.current[orderedListRef.current.length - 1];
       slideLeft(newOrderdList, lastItem);
       // If currentItem is not set, set it to the last item
       if(!currentItem) {
@@ -108,12 +99,12 @@ const InfinitySlider = (props) => {
       carousel.removeEventListener("touchmove", touchMoveHandler);
       carousel.removeEventListener("touchend", touchEndHandler);
     };
-  }, [orderedList]);
+  }, [orderedListRef.current]);
 
   const itemsList = items.map((item, index) => (
     <li
       key={item.id}
-      className={`${classes.item} ${classes[`child-${orderedList[index]}`]}`}
+      className={`${classes.item} ${classes[`child-${orderedListRef.current[index]}`]}`}
       id={item.id}
     >
       <button
@@ -170,6 +161,6 @@ const InfinitySlider = (props) => {
       {itemsList}
     </motion.ul>
   );
-};
+});
 
 export default InfinitySlider;

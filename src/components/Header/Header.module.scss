@@ -1,4 +1,8 @@
 .header {
+  position: fixed;
+  z-index: 1000;
+  width: 100%;
+
   .mobile {
     display: none;
   }
@@ -8,12 +12,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: fixed;
     top: 0;
-    width: 100%;
     box-sizing: border-box;
     transition: background-color 0.3s ease;
-    z-index: 1000;
 
     &.scrolled {
       background-color: black;
