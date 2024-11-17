@@ -1,12 +1,11 @@
 /* eslint-disable react/prop-types */
 import classes from "./Header.module.scss";
-import logo from "../../assets/images/logo.gif";
+import logo from "../../assets/images/logo.png";
 import { motion } from "framer-motion";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import { useEffect, useState } from "react";
 import MenuIcon from "@mui/icons-material/Menu";
-import CloseIcon from "@mui/icons-material/Close";
 
 const Header = ({ mainRef }) => {
   const [scrolled, setScrolled] = useState(false);
