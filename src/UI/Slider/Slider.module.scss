@@ -58,7 +58,9 @@
   inset: 0;
   animation: showImage 0.5s forwards;
   z-index: 1000;
-  display: inline-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: rgba(0, 0, 0, 0.509);
 
   .closeImage{
@@ -83,7 +85,8 @@
   }
 
   .image{
-    width: 100%;
+    max-width: 90%;
+    max-height: 90vh;
     object-fit: contain;
   }
 }

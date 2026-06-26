@@ -187,3 +187,30 @@
     }
   }
 }
+
+// Desktop & laptop: also cap by viewport height so wide-but-short screens
+// (e.g. 1920x1080) can't push the carousel past 100dvh. Width still drives the
+// card size, so the look is unchanged on roomy screens.
+@media screen and (min-width: 1025px) {
+  .InfinitySlider {
+    height: min(50dvw, 60dvh);
+  }
+}
+
+// Short laptop viewports: cap slider height to the viewport height (not width)
+@media screen and (min-width: 1025px) and (max-height: 1000px) {
+  .InfinitySlider {
+    height: min(50dvw, 58dvh);
+    top: -2rem;
+
+    // Give the cards more vertical room so the width-driven card height
+    // isn't clipped by its slot when the slider is short.
+    .item {
+      &.child-2,
+      &.child-3,
+      &.child-4 {
+        height: 62%;
+      }
+    }
+  }
+}

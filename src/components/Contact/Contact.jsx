@@ -13,9 +13,9 @@ const Contact = () => {
       <div className={classes.main}>
         <div className={classes.content}>
           <p className={classes.text}>
-            Lets keep in touch! <br />
-            If you have any questions or want to work together, feel free to
-            contact me.
+            Got a project in mind? Let's talk. <br />
+            Whether it's a quick question or a full collaboration, I'm always
+            open to connect.
           </p>
         </div>
         <motion.div 

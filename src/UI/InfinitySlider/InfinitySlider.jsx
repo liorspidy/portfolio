@@ -1,115 +1,103 @@
 /* eslint-disable react/prop-types */
-import { memo, useCallback, useEffect, useRef } from "react";
+import { memo, useCallback, useRef, useState } from "react";
 import classes from "./InfinitySlider.module.scss";
 import { motion } from "framer-motion";
 
-const InfinitySlider = memo(function InfinitySlider({items, isVisible, currentItem, setCurrentItem, logos}) {
+// Each item is assigned a slot whose styling lives in `.child-*` (see the SCSS):
+//   CENTER  – the active, front-facing card
+//   LEFT    – dimmed neighbor rotated in from the left
+//   RIGHT   – dimmed neighbor rotated in from the right
+//   the remaining two slots are parked off-screen.
+const SLOT = { LEFT: 2, CENTER: 3, RIGHT: 4 };
+const INITIAL_ORDER = [3, 4, 5, 1, 2];
+const SWIPE_THRESHOLD = 20; // px of horizontal travel before a swipe counts
 
-  const orderedListRef = useRef([3, 4, 5, 1, 2]);
+// Rotating the slot ring one way brings the right neighbor toward the center,
+// the other way brings the left neighbor in. These are pure helpers.
+const bringRightToCenter = (order) => {
+  const next = [...order];
+  next.unshift(next.pop());
+  return next;
+};
+
+const bringLeftToCenter = (order) => {
+  const next = [...order];
+  next.push(next.shift());
+  return next;
+};
+
+const InfinitySlider = memo(function InfinitySlider({
+  items,
+  isVisible,
+  currentItem,
+  setCurrentItem,
+  logos,
+}) {
+  const [order, setOrder] = useState(INITIAL_ORDER);
+  const touchStartX = useRef(0);
   const touchDelta = useRef(0);
-  const touchStart = useRef(0);
-  const carouselRef = useRef(null);
 
-  const slideLeft = useCallback(() => {
-    const list = [...orderedListRef.current];
-    const lastItem = list.pop();
-    list.unshift(lastItem);
-    orderedListRef.current = list;
-  }, []);
-
-  const slideRight = useCallback(() => {
-    const list = [...orderedListRef.current];
-    const firstItem = list.shift();
-    list.push(firstItem);
-    orderedListRef.current = list;
-  }, []);
-
-  const itemPressHandler = useCallback((item, index) => {
-    const list = [...orderedListRef.current];
-    if (list[index] === 4) slideLeft();
-    if (list[index] === 2) slideRight();
-    setCurrentItem(item);
-  }, [setCurrentItem, slideLeft, slideRight]);
-
-  const touchStartHandler = useCallback((event) => {
-    touchStart.current = event.touches[0].clientX;
-  }, []);
-
-  const touchMoveHandler = useCallback((event) => {
-    const touchCurrent = event.touches[0].clientX;
-    touchDelta.current = touchStart.current - touchCurrent;
-  }, []);
-
-  const touchEndHandler = () => {
-    const newOrderdList = [...orderedListRef.current];
-
-    // If the touchDelta is greater than 20, slide left
-    if (touchDelta.current > 20) {
-      const lastItem = orderedListRef.current[orderedListRef.current.length - 1];
-      slideLeft(newOrderdList, lastItem);
-      // If currentItem is not set, set it to the last item
-      if(!currentItem) {
-        const nextItem = items.find((item) => item.id === 2);
-        setCurrentItem(nextItem);
-      } else {
-        // If currentItem is set, find the next item
-        const currentItemId = currentItem.id;
-        const nextItem = items.find((item) => {
-          if(currentItemId === items.length) {
-            return item.id === 1;
-          }
-          return item.id === currentItemId + 1;
-        });
-        setCurrentItem(nextItem);
+  // Resolve the item `step` positions away from the current one, wrapping
+  // around the ends. When nothing is selected yet, fall back to the first /
+  // last item depending on swipe direction (preserves the original behavior).
+  const itemByStep = useCallback(
+    (step) => {
+      if (!currentItem) {
+        return items.find((item) => item.id === (step > 0 ? 2 : items.length));
       }
-      // If the touchDelta is less than -20, slide right
-    } else if (touchDelta.current < -20) {
-      const firstItem = newOrderdList[0];
-      slideRight(newOrderdList, firstItem);
-      // If currentItem is not set, set it to the first item
-      if(!currentItem) {
-        const previousItem = items.find((item) => item.id === items.length);
-        setCurrentItem(previousItem);
-      } else {
-        // If currentItem is set, find the previous item
-        const currentItemId = currentItem.id;
-        const previousItem = items.find((item) => {
-          if(currentItemId === 1) {
-            return item.id === items.length;
-          }
-          return item.id === currentItemId - 1;
-        });
-        setCurrentItem(previousItem);
-      }
-    }
+      let targetId = currentItem.id + step;
+      if (targetId > items.length) targetId = 1;
+      if (targetId < 1) targetId = items.length;
+      return items.find((item) => item.id === targetId);
+    },
+    [currentItem, items]
+  );
 
+  const goNext = useCallback(() => {
+    setOrder(bringRightToCenter);
+    setCurrentItem(itemByStep(1));
+  }, [itemByStep, setCurrentItem]);
+
+  const goPrev = useCallback(() => {
+    setOrder(bringLeftToCenter);
+    setCurrentItem(itemByStep(-1));
+  }, [itemByStep, setCurrentItem]);
+
+  const handleItemPress = useCallback(
+    (item, index) => {
+      // Clicking a side neighbor rotates it into the center; clicking the
+      // center (or a parked card) just selects it.
+      if (order[index] === SLOT.RIGHT) setOrder(bringRightToCenter);
+      if (order[index] === SLOT.LEFT) setOrder(bringLeftToCenter);
+      setCurrentItem(item);
+    },
+    [order, setCurrentItem]
+  );
+
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0].clientX;
     touchDelta.current = 0;
   };
 
-  useEffect(() => {
-    const carousel = carouselRef.current;
-    if (!carousel) return;
+  const handleTouchMove = (event) => {
+    touchDelta.current = touchStartX.current - event.touches[0].clientX;
+  };
 
-    carousel.addEventListener("touchstart", touchStartHandler);
-    carousel.addEventListener("touchmove", touchMoveHandler);
-    carousel.addEventListener("touchend", touchEndHandler);
-
-    return () => {
-      carousel.removeEventListener("touchstart", touchStartHandler);
-      carousel.removeEventListener("touchmove", touchMoveHandler);
-      carousel.removeEventListener("touchend", touchEndHandler);
-    };
-  }, [orderedListRef.current]);
+  const handleTouchEnd = () => {
+    if (touchDelta.current > SWIPE_THRESHOLD) goNext();
+    else if (touchDelta.current < -SWIPE_THRESHOLD) goPrev();
+    touchDelta.current = 0;
+  };
 
   const itemsList = items.map((item, index) => (
     <li
       key={item.id}
-      className={`${classes.item} ${classes[`child-${orderedListRef.current[index]}`]}`}
+      className={`${classes.item} ${classes[`child-${order[index]}`]}`}
       id={item.id}
     >
       <button
         className={classes.card}
-        onClick={itemPressHandler.bind(null, item, index)}
+        onClick={() => handleItemPress(item, index)}
       >
         <div className={classes.itemContent}>
           <h3 className={classes.itemName}>{item.name}</h3>
@@ -147,7 +135,6 @@ const InfinitySlider = memo(function InfinitySlider({items, isVisible, currentIt
 
   return (
     <motion.ul
-      ref={carouselRef}
       initial={{ y: 50, opacity: 0 }}
       animate={isVisible ? { y: 0, opacity: 1 } : {}}
       transition={{
@@ -157,6 +144,9 @@ const InfinitySlider = memo(function InfinitySlider({items, isVisible, currentIt
         duration: 0.5,
       }}
       className={classes.InfinitySlider}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
     >
       {itemsList}
     </motion.ul>

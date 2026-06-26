@@ -5,6 +5,8 @@
   color: rgba(255, 255, 255, 0.87);
   text-rendering: optimizeLegibility;
   font-family: 'Poppins', sans-serif;
+
+  --header-height: 80px;
 }
 
 html,body {
@@ -43,7 +45,7 @@ button {
 
 section {
   padding: 1.5rem;
-  min-height: 100svh;
+  min-height: 100dvh;
   box-sizing: border-box;
   overflow: hidden;
 }

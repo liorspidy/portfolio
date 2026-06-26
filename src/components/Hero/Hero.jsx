@@ -14,6 +14,8 @@ const Hero = () => {
   const titleRef = useRef(null);
   const timeoutRefs = useRef([]);
 
+  const YEARS = new Date().getFullYear() - 2022;
+
   const showCoin = () => {
     const coinImgElement = document.createElement("img");
     coinImgElement.src = coin;
@@ -64,18 +66,29 @@ const Hero = () => {
         </motion.h1>
 
         <p className={classes.par}>
-          A <span className={classes.strong}>front-end developer </span>
-          crafting
-          <span className={classes.strong}> amazing experiences</span> with
+          <span className={classes.strong}>Frontend-focused</span>, fullstack
+          capable — building
+          <span className={classes.strong}> polished, performant</span> web apps with
           <span className={`${classes.strong} ${classes.react}`}>
             &nbsp;React
           </span>
-          &nbsp;and
-          <span className={`${classes.strong} ${classes.angular}`}>
-            &nbsp;Angular
-          </span>
-          
         </p>
+
+        <div className={classes.stats}>
+          <div className={classes.stat}>
+            <div className={classes.squircle}>
+              <span className={classes.statNumber}>{YEARS}+</span>
+            </div>
+            <span className={classes.statLabel}>Years Experience</span>
+          </div>
+
+          <div className={classes.stat}>
+            <div className={classes.squircle}>
+              <span className={`${classes.statNumber} ${classes.infinity}`}>∞</span>
+            </div>
+            <span className={classes.statLabel}>Passion for Code</span>
+          </div>
+        </div>
 
         <div className={classes.resumeWrapper}>
           <a

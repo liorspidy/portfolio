@@ -71,20 +71,19 @@ const About = () => {
             }}
             className={classes.text}
           >
-            With <span className={classes.highlight}>three years</span> in the
-            tech world and a&nbsp;
-            <span className={classes.highlight}>B.Sc. from HIT Holon</span>, I’m
-            a&nbsp;
-            <span className={classes.highlight}>Full-Stack Developer</span> with
-            a passion for creating responsive, user-friendly web apps. I'm all
-            about blending creativity with functionality, whether it’s crafting
-            an&nbsp;
-            <span className={classes.highlight}>e-commerce platform</span> or
-            designing an interactive app in&nbsp;
-            <span className={classes.highlight}>React and Angular</span>. I
-            believe in building digital experiences that people genuinely enjoy,
-            and I’m always refining my skills to stay ahead in the ever-evolving
-            tech landscape.
+            I’m a{" "}
+            <span className={classes.highlight}>full-stack developer</span>
+            &nbsp;with a strong{" "}
+            <span className={classes.highlight}>frontend focus</span> and a
+            B.Sc. in Computer Science from HIT Holon. I enjoy building products
+            where technology, design, and{" "}
+            <span className={classes.highlight}>user experience</span> come
+            together.{" "}
+            <span className={classes.highlight}>Performance</span> and attention
+            to detail motivate me most — I care deeply about the small things
+            that shape how software feels to use. Working across the stack gives
+            me the freedom to understand, build, and improve an entire product
+            rather than just a single layer.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 50 }}
@@ -97,14 +96,30 @@ const About = () => {
             }}
             className={classes.text}
           >
-            When I'm not coding, you'll probably find me geeking out over Marvel
-            movies, jamming on my piano, or leveling up in a new game. Driven by
-            curiosity and a love for all things tech,
-            <span className={classes.highlight}>
-              &nbsp;I'm here to make an impact
-            </span>
-            &nbsp;and bring a bit of fun to the web. Let’s connect and shape the
-            future of the digital world together!
+            I’ve been expanding into&nbsp;
+            <span className={classes.highlight}>AWS</span> and&nbsp;
+            <span className={classes.highlight}>cloud architecture</span>,
+            learning how systems are designed, deployed, and operated at scale.
+            I’m drawn to the&nbsp;
+            <span className={classes.highlight}>architectural and product thinking</span>,
+            not just the implementation, and I do my best work in teams that&nbsp;
+            <span className={classes.highlight}>take ownership seriously</span>
+            &nbsp;and value engineers who think beyond their immediate task.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 50 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{
+              type: "spring",
+              stiffness: 100,
+              damping: 10,
+              delay: 0.4,
+            }}
+            className={classes.text}
+          >
+            Outside of work, you’ll usually find me playing piano, watching
+            Marvel movies and series, or diving into a new game — the hobbies
+            that help me recharge and come back with fresh energy.
           </motion.p>
         </div>
       </div>

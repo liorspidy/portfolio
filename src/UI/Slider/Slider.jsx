@@ -82,7 +82,7 @@ const Slider = ({ project }) => {
   ));
 
   const inlargedImageElement = createPortal(
-    <div className={classes.imageInlarged}>
+    <div className={classes.imageInlarged} onClick={removeInlargedHandler}>
       <button className={classes.closeImage} onClick={removeInlargedHandler}>
         <CloseIcon
           sx={{
@@ -96,7 +96,12 @@ const Slider = ({ project }) => {
           }}
         />
       </button>
-      <img className={classes.image} src={imageInlarged} alt={project.name} />
+      <img
+        className={classes.image}
+        src={imageInlarged}
+        alt={project.name}
+        onClick={(e) => e.stopPropagation()}
+      />
     </div>,
     document.body
   );

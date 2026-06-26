@@ -3,6 +3,7 @@
   justify-items: center;
   align-items: center;
   gap: 5rem;
+  padding-block-start: var(--header-height);
   scroll-snap-stop: always;
   scroll-snap-align: start;
 
@@ -47,31 +48,70 @@
 
     .par {
       margin-block: 0;
-      font-size: clamp(1rem, 5dvw, 2rem);
+      font-size: clamp(1rem, 5dvw, 1.5rem);
       font-weight: 300;
       color: rgb(255, 255, 255);
 
       .strong {
         font-weight: 800;
-        &.angular {
-          background: linear-gradient(
-            70deg,
-            #e40035 0%,
-            #f60a48 24%,
-            #f20755 35%,
-            #dc087d 49%,
-            #9717e7 74%,
-            #6c00f5 100%
-          );
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-        }
-
         &.react {
           color: #61dafb;
           filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
         }
+      }
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-block: 2rem;
+
+      .stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .squircle {
+        width: clamp(5rem, 10dvw, 7rem);
+        aspect-ratio: 1;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .statNumber {
+        font-size: clamp(2.2rem, 4.5dvw, 3.5rem);
+        font-weight: 800;
+        color: #292929;
+        line-height: 1;
+      }
+
+      .infinity {
+        font-size: clamp(3rem, 6dvw, 5.5rem);
+        background: linear-gradient(135deg, #61dafb, #a855f7, #61dafb);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: infinityGlow 3s ease infinite;
+      }
+
+      .statLabel {
+        font-size: clamp(0.6rem, 1.2dvw, 0.8rem);
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      .statDivider {
+        display: none;
       }
     }
   }
@@ -121,7 +161,7 @@
   }
 
   .resumeWrapper {
-    padding: 12px 24px;
+    padding: 10px 20px;
     background-color: #292929;
     border-radius: 1rem;
     box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
@@ -141,10 +181,16 @@
 
     .resume {
       color: white;
-      font-size: clamp(1rem,4dvw,1.5rem);
+      font-size: clamp(0.9rem,3dvw,1.2rem);
       font-family: "Poppins", sans-serif;
     }
   }
+}
+
+@keyframes infinityGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 @keyframes showCoin {
@@ -189,6 +235,19 @@
       .par {
         font-size: clamp(1rem, 5dvw, 2rem);
       }
+
+      .stats {
+        justify-content: center;
+        gap: 1.5rem;
+
+        .stat {
+          align-items: center;
+        }
+
+        .statDivider {
+          height: 2.5rem;
+        }
+      }
     }
 
     .imgWrapper {
@@ -214,7 +273,7 @@
     gap: 10dvw;
     padding-block-start: 4rem;
     padding-block-end: 10dvw;
-    
+
     .content {
       flex: 0 0 0;
       text-align: center;
@@ -231,6 +290,15 @@
 
       .par {
         font-size: clamp(1rem, 5dvw, 2rem);
+      }
+
+      .stats {
+        justify-content: center;
+        gap: 2rem;
+
+        .stat {
+          align-items: center;
+        }
       }
     }
 
@@ -249,6 +317,44 @@
   }
 }
 
+
+// Short desktop/laptop viewports: scale the hero down so everything fits in one screen
+@media screen and (min-width: 1025px) and (max-height: 820px) {
+  .hero {
+    gap: 3rem;
+
+    .content {
+      .name {
+        margin-block-end: clamp(0.5rem, 2dvh, 2rem);
+      }
+
+      .title {
+        font-size: clamp(2rem, 8dvh, 4.5rem);
+        margin-block-end: clamp(0.5rem, 2dvh, 2rem);
+      }
+
+      .par {
+        font-size: clamp(1rem, 2.6dvh, 1.4rem);
+      }
+
+      .stats {
+        margin-block: clamp(1rem, 3dvh, 2rem);
+
+        .squircle {
+          width: clamp(4rem, 11dvh, 7rem);
+        }
+
+        .statNumber {
+          font-size: clamp(1.8rem, 5dvh, 3.5rem);
+        }
+      }
+
+      .resumeWrapper {
+        margin-top: clamp(0.75rem, 2.5dvh, 2rem);
+      }
+    }
+  }
+}
 
 @media screen and (min-width: 921px) and (max-width: 1024px) {
   .hero {
