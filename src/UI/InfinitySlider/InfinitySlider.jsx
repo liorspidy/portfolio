@@ -3,17 +3,12 @@ import { memo, useCallback, useRef, useState } from "react";
 import classes from "./InfinitySlider.module.scss";
 import { motion } from "framer-motion";
 
-// Each item is assigned a slot whose styling lives in `.child-*` (see the SCSS):
-//   CENTER  – the active, front-facing card
-//   LEFT    – dimmed neighbor rotated in from the left
-//   RIGHT   – dimmed neighbor rotated in from the right
-//   the remaining two slots are parked off-screen.
+// Slot numbers map to the `.child-*` styles in the SCSS: 3 is the centered
+// card, 2/4 the side neighbors, 1/5 parked off-screen.
 const SLOT = { LEFT: 2, CENTER: 3, RIGHT: 4 };
 const INITIAL_ORDER = [3, 4, 5, 1, 2];
-const SWIPE_THRESHOLD = 20; // px of horizontal travel before a swipe counts
+const SWIPE_THRESHOLD = 20;
 
-// Rotating the slot ring one way brings the right neighbor toward the center,
-// the other way brings the left neighbor in. These are pure helpers.
 const bringRightToCenter = (order) => {
   const next = [...order];
   next.unshift(next.pop());
@@ -37,9 +32,7 @@ const InfinitySlider = memo(function InfinitySlider({
   const touchStartX = useRef(0);
   const touchDelta = useRef(0);
 
-  // Resolve the item `step` positions away from the current one, wrapping
-  // around the ends. When nothing is selected yet, fall back to the first /
-  // last item depending on swipe direction (preserves the original behavior).
+  // Item `step` positions from the current one, wrapping at the ends.
   const itemByStep = useCallback(
     (step) => {
       if (!currentItem) {
@@ -65,8 +58,6 @@ const InfinitySlider = memo(function InfinitySlider({
 
   const handleItemPress = useCallback(
     (item, index) => {
-      // Clicking a side neighbor rotates it into the center; clicking the
-      // center (or a parked card) just selects it.
       if (order[index] === SLOT.RIGHT) setOrder(bringRightToCenter);
       if (order[index] === SLOT.LEFT) setOrder(bringLeftToCenter);
       setCurrentItem(item);

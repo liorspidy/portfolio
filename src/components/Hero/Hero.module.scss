@@ -41,7 +41,6 @@
         width: 1.5rem;
         top: 0;
         animation: showCoin 0.8s ease-out forwards;
-        // Add a transition to smooth the appearance
         transition: left 0.1s ease-in-out;
       }
     }
@@ -318,7 +317,6 @@
 }
 
 
-// Short desktop/laptop viewports: scale the hero down so everything fits in one screen
 @media screen and (min-width: 1025px) and (max-height: 820px) {
   .hero {
     gap: 3rem;

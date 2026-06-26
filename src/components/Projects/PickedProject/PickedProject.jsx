@@ -1,9 +1,31 @@
 /* eslint-disable react/prop-types */
+import { useEffect, useRef } from "react";
 import classes from "./PickedProject.module.scss";
 import githubIcon from "../../../assets/logos/github.svg";
 import Slider from "../../../UI/Slider/Slider";
 
 const PickedProject = ({ project, isMobile }) => {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(video);
+
+    return () => observer.disconnect();
+  }, [project?.video]);
 
   const linksElements = (
     <div className={classes.links}>
@@ -40,7 +62,14 @@ const PickedProject = ({ project, isMobile }) => {
       {isMobile && linksElements}
       {project?.video && (
         <div className={classes.video}>
-          <video className={classes.videoInput} controls loop autoPlay>
+          <video
+            ref={videoRef}
+            className={classes.videoInput}
+            controls
+            loop
+            muted
+            playsInline
+          >
             <source src={project.video} type="video/mp4" />
             Your browser does not support the video tag.
           </video>

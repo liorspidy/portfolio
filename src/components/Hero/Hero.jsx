@@ -79,7 +79,7 @@ const Hero = () => {
             <div className={classes.squircle}>
               <span className={classes.statNumber}>{YEARS}+</span>
             </div>
-            <span className={classes.statLabel}>Years Experience</span>
+            <span className={classes.statLabel}>Years of experience</span>
           </div>
 
           <div className={classes.stat}>
